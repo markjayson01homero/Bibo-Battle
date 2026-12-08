@@ -1,0 +1,141 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'pot', 'tro', 'best', 'nextId',
+          'own', 'selectedTeam', 'formationPos', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'pot', 'tro', 'best', 'nextId',
+          'own', 'selectedTeam', 'formationPos', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == request.auth.uid && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 24
+        && data.pot is int && data.pot >= 0 && data.pot <= 10000000
+        && data.tro is int && data.tro >= 0 && data.tro <= 1000000
+        && data.best is int && data.best >= 0 && data.best <= 10000
+        && data.nextId is int && data.nextId >= 1 && data.nextId <= 10000000
+        && data.own is list && data.own.size() <= 60
+        && (data.own.size() == 0 || data.own[0] is map)
+        && data.selectedTeam is list && data.selectedTeam.size() <= 3
+        && (data.selectedTeam.size() == 0 || data.selectedTeam[0] is int)
+        && data.formationPos is list && data.formationPos.size() == 3
+        && data.formationPos[0] is int
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLadderEntry(data) {
+      return data.keys().hasAll(['uid', 'name', 'tro', 'w', 'l', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'name', 'tro', 'w', 'l', 'updatedAt'])
+        && data.uid is string && data.uid == request.auth.uid && isValidId(data.uid)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 16
+        && data.tro is int && data.tro >= 0 && data.tro <= 1000000
+        && data.w is int && data.w >= 0 && data.w <= 1000000
+        && data.l is int && data.l >= 0 && data.l <= 1000000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidQueueEntry(data) {
+      return data.keys().hasAll(['uid', 'name', 'tro', 'team', 'pos', 'st', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'name', 'tro', 'team', 'pos', 'st', 'createdAt'])
+        && data.uid is string && data.uid == request.auth.uid && isValidId(data.uid)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 16
+        && data.tro is int && data.tro >= 0 && data.tro <= 1000000
+        && data.team is list && data.team.size() == 3 && data.team[0] is map
+        && data.pos is list && data.pos.size() == 3 && data.pos[0] is int
+        && data.st is string && data.st == 'wait'
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isVerified()
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isVerified()
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName', 'pot', 'tro', 'best', 'nextId',
+            'own', 'selectedTeam', 'formationPos', 'updatedAt'
+          ])
+        );
+      allow delete: if false;
+    }
+
+    match /ladder/{userId} {
+      allow get: if isValidId(userId) && isSignedIn();
+      allow list: if isSignedIn() && existing().tro >= 0;
+      allow create: if isValidId(userId)
+        && isVerified()
+        && isOwner(userId)
+        && isValidLadderEntry(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isVerified()
+        && isOwner(userId)
+        && isValidLadderEntry(incoming())
+        && incoming().uid == existing().uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'tro', 'w', 'l', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /queue/{userId} {
+      allow get: if isValidId(userId) && isSignedIn();
+      allow list: if isSignedIn() && existing().st == 'wait';
+      allow create: if isValidId(userId)
+        && isVerified()
+        && isOwner(userId)
+        && isValidQueueEntry(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(userId)
+        && isVerified()
+        && isOwner(userId)
+        && isValidQueueEntry(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'tro', 'team', 'pos', 'st', 'createdAt']);
+      allow delete: if isValidId(userId) && isOwner(userId);
+    }
+  }
+}

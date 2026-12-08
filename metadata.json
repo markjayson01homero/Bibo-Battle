@@ -1,0 +1,6 @@
+{
+  "name": "Bibo Arena",
+  "description": "Tactical 3v3 creature card battler, breeding lab, marketplace, and online arena.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

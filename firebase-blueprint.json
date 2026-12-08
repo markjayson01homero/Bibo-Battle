@@ -1,0 +1,167 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private player account state including potions, trophies, adventure progress, owned Bibos, and formation.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player trainer display name.",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "pot": {
+          "type": "integer",
+          "description": "Potion currency balance."
+        },
+        "tro": {
+          "type": "integer",
+          "description": "Arena trophy count."
+        },
+        "best": {
+          "type": "integer",
+          "description": "Best Adventure stage cleared."
+        },
+        "nextId": {
+          "type": "integer",
+          "description": "Sequential ID counter for newly acquired Bibos."
+        },
+        "own": {
+          "type": "array",
+          "description": "List of up to 60 owned Bibo creatures."
+        },
+        "selectedTeam": {
+          "type": "array",
+          "description": "Up to 3 indices into the owned Bibos list."
+        },
+        "formationPos": {
+          "type": "array",
+          "description": "3 grid slot positions (0-6) for the active team."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "pot",
+        "tro",
+        "best",
+        "nextId",
+        "own",
+        "selectedTeam",
+        "formationPos",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LadderEntry": {
+      "title": "LadderEntry",
+      "description": "Public Arena leaderboard record for a player (contains no PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Public Arena trainer name.",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "tro": {
+          "type": "integer",
+          "description": "Arena trophies."
+        },
+        "w": {
+          "type": "integer",
+          "description": "Total Arena wins."
+        },
+        "l": {
+          "type": "integer",
+          "description": "Total Arena losses."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["uid", "name", "tro", "w", "l", "updatedAt"]
+    },
+    "QueueEntry": {
+      "title": "QueueEntry",
+      "description": "Active Arena matchmaking queue entry broadcasting a player's 3-Bibo team and formation.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the queued player.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Arena trainer name.",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "tro": {
+          "type": "integer",
+          "description": "Current Arena trophies for skill matching."
+        },
+        "team": {
+          "type": "array",
+          "description": "Exactly 3 Bibo snapshots for asynchronous PvP."
+        },
+        "pos": {
+          "type": "array",
+          "description": "Exactly 3 formation grid indices (0-6)."
+        },
+        "st": {
+          "type": "string",
+          "enum": ["wait"],
+          "description": "Matchmaking queue state."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when player joined the queue."
+        }
+      },
+      "required": ["uid", "name", "tro", "team", "pos", "st", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private player save document keyed by Firebase Auth UID."
+    },
+    "/ladder/{userId}": {
+      "schema": { "$ref": "#/entities/LadderEntry" },
+      "description": "Public Arena leaderboard entries ordered by trophies."
+    },
+    "/queue/{userId}": {
+      "schema": { "$ref": "#/entities/QueueEntry" },
+      "description": "Active Arena matchmaking queue entries."
+    }
+  }
+}

@@ -1,0 +1,320 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bibo-sky-top: #3EC9E8;
+    --bibo-sky-mid: #9be6f2;
+    --bibo-sky-bot: #fff1c9;
+    --bibo-surface: #FFF6E5;
+    --bibo-ink: #4B2E83;
+    --bibo-star: 0;
+  }
+
+  .dark {
+    --bibo-sky-top: #160b3a;
+    --bibo-sky-mid: #3b2468;
+    --bibo-sky-bot: #8d5aa8;
+    --bibo-surface: #2a1a5e;
+    --bibo-ink: #FFF6E5;
+    --bibo-star: 1;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: var(--bibo-ink);
+    background: var(--bibo-sky-top);
+    margin: 0;
+    overscroll-behavior-y: contain;
+    padding-bottom: env(safe-area-inset-bottom);
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scenic Sky & Floating Island Animations */
+@keyframes bibo-drift {
+  to {
+    transform: translateX(calc(100vw + 340px));
+  }
+}
+
+@keyframes bibo-float {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes bibo-twinkle {
+  50% {
+    opacity: 0.15;
+    transform: scale(0.65);
+  }
+}
+
+@keyframes bibo-glow {
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+/* Creature & Combat Animations */
+@keyframes bibo-bob {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes bibo-sway {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg) translateY(-3px);
+  }
+}
+
+@keyframes bibo-hop {
+  0%, 68%, 100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  76% {
+    transform: translateY(0) scale(1.08, 0.9);
+  }
+  88% {
+    transform: translateY(-12px) scale(0.94, 1.08);
+  }
+}
+
+@keyframes bibo-blink {
+  0%, 94%, 100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes bibo-shake {
+  0% {
+    transform: scale(1, 1);
+  }
+  15% {
+    transform: translateX(-9px) scale(0.9, 1.12);
+    filter: brightness(2.1) saturate(0.3);
+  }
+  35% {
+    transform: translateX(9px) scale(1.1, 0.9);
+  }
+  60% {
+    transform: translateX(-5px) scale(0.97, 1.04);
+    filter: none;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes bibo-pop-up {
+  to {
+    transform: translateY(-44px);
+    opacity: 0;
+  }
+}
+
+@keyframes bibo-dance {
+  0%, 100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(8deg);
+  }
+}
+
+@keyframes bibo-egg-wobble {
+  25% {
+    transform: rotate(-14deg);
+  }
+  75% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes bibo-burst {
+  to {
+    transform: scale(4.5);
+    opacity: 0;
+  }
+}
+
+@keyframes bibo-tremble {
+  0%, 100% {
+    transform: translateX(-1.5px);
+  }
+  50% {
+    transform: translateX(1.5px);
+  }
+}
+
+@keyframes bibo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bibo-eye {
+  animation: bibo-blink 4s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-bob {
+  animation: bibo-bob 2.4s ease-in-out infinite;
+}
+
+.anim-sway {
+  animation: bibo-sway 3s ease-in-out infinite;
+}
+
+.anim-hop {
+  animation: bibo-hop 3.2s ease-in-out infinite;
+}
+
+.anim-hit {
+  animation: bibo-shake 0.52s !important;
+}
+
+.anim-low {
+  animation: bibo-tremble 0.3s infinite;
+}
+
+.anim-cheer {
+  animation: bibo-dance 0.7s ease-in-out infinite;
+}
+
+.anim-sad {
+  transform: translateY(8px) scale(1.05, 0.9);
+  filter: grayscale(0.6);
+}
+
+.anim-dead {
+  transform: rotate(80deg) translate(8px, 12px);
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+.anim-egg {
+  animation: bibo-egg-wobble 0.5s ease-in-out infinite;
+}
+
+.anim-pop {
+  animation: bibo-pop-up 0.9s forwards;
+}
+
+.anim-burst {
+  animation: bibo-burst 0.45s forwards;
+}
+
+.anim-spin {
+  animation: bibo-spin 1.2s linear infinite;
+}
+
+@keyframes bibo-slash-sweep {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(-35deg);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.18) rotate(8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45) rotate(24deg);
+  }
+}
+
+@keyframes bibo-shockwave {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+@keyframes bibo-cast-pulse {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: translateY(-14px) scale(1.14);
+    filter: brightness(1.25) drop-shadow(0 0 14px #ffd43b);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes bibo-arena-jolt {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-6px, 4px);
+  }
+  45% {
+    transform: translate(6px, -4px);
+  }
+  70% {
+    transform: translate(-4px, -2px);
+  }
+}
+
+.anim-slash {
+  animation: bibo-slash-sweep 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-shockwave {
+  animation: bibo-shockwave 0.48s ease-out forwards;
+}
+
+.anim-cast {
+  animation: bibo-cast-pulse 0.52s ease-out;
+}
+
+.anim-arena-jolt {
+  animation: bibo-arena-jolt 0.34s ease-out;
+}
+
+@keyframes bibo-pedestal-pulse {
+  0%, 100% {
+    transform: rotateX(68deg) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: rotateX(68deg) scale(1.06);
+    opacity: 0.95;
+  }
+}
+
+.anim-pedestal {
+  animation: bibo-pedestal-pulse 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

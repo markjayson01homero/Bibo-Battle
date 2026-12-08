@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3EC9E8" />
+      <stop offset="55%" stop-color="#4B2E83" />
+      <stop offset="100%" stop-color="#2d1b55" />
+    </linearGradient>
+    <radialGradient id="bodyGrad" cx=".38" cy=".3" r=".75">
+      <stop offset="0%" stop-color="#FFE082" />
+      <stop offset="55%" stop-color="#FFA630" />
+      <stop offset="100%" stop-color="#E8731A" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)" />
+  <circle cx="256" cy="264" r="186" fill="#ffffff" fill-opacity="0.12" />
+  <!-- Ears & Horns -->
+  <path d="M138 228 L122 106 L220 174Z" fill="#FFA630" stroke="#2d1b55" stroke-width="14" stroke-linejoin="round" />
+  <path d="M374 228 L390 106 L292 174Z" fill="#FFA630" stroke="#2d1b55" stroke-width="14" stroke-linejoin="round" />
+  <path d="M150 202 L144 138 L200 176Z" fill="#FF9EC8" />
+  <path d="M362 202 L368 138 L312 176Z" fill="#FF9EC8" />
+  <!-- Crown Crest -->
+  <path d="M214 152 L256 84 L298 152Z" fill="#FFD43B" stroke="#2d1b55" stroke-width="12" stroke-linejoin="round" />
+  <!-- Main Bibo Body -->
+  <ellipse cx="256" cy="288" rx="148" ry="128" fill="url(#bodyGrad)" stroke="#2d1b55" stroke-width="16" />
+  <ellipse cx="256" cy="348" rx="82" ry="44" fill="#FFF6E5" fill-opacity="0.7" />
+  <!-- Shine -->
+  <ellipse cx="184" cy="212" rx="34" ry="18" fill="#ffffff" fill-opacity="0.48" transform="rotate(-26 184 212)" />
+  <!-- Eyes -->
+  <circle cx="198" cy="272" r="32" fill="#2d1b55" />
+  <circle cx="314" cy="272" r="32" fill="#2d1b55" />
+  <circle cx="188" cy="260" r="12" fill="#ffffff" />
+  <circle cx="304" cy="260" r="12" fill="#ffffff" />
+  <circle cx="208" cy="284" r="6" fill="#ffffff" />
+  <circle cx="324" cy="284" r="6" fill="#ffffff" />
+  <!-- Cheeks -->
+  <ellipse cx="152" cy="322" rx="26" ry="16" fill="#FF7BB5" fill-opacity="0.88" />
+  <ellipse cx="360" cy="322" rx="26" ry="16" fill="#FF7BB5" fill-opacity="0.88" />
+  <!-- Smile -->
+  <path d="M226 322 Q256 350 286 322" fill="none" stroke="#2d1b55" stroke-width="13" stroke-linecap="round" />
+  <!-- Sparkle -->
+  <path d="M404 102 l10 24 24 10 -24 10 -10 24 -10 -24 -24 -10 24 -10z" fill="#FFF6E5" />
+</svg>

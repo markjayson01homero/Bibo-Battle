@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bibo Market</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap">
+<style>
+:root{--bg1:#ffe2b0;--bg2:#ffb26b;--pn:#FFF6E5;--ink:#4B2E83;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#3b2468;--bg2:#1f1240;--pn:#2a1a5e;--ink:#FFF6E5}}
+:root[data-theme="dark"]{--bg1:#3b2468;--bg2:#1f1240;--pn:#2a1a5e;--ink:#FFF6E5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:'Fredoka','Trebuchet MS',system-ui,sans-serif;font-weight:500;color:var(--ink);background:linear-gradient(var(--bg1),var(--bg2)) fixed}
+header{background:repeating-linear-gradient(90deg,#e8365d 0 30px,#fff 30px 60px);border-bottom:6px solid #4B2E83;border-radius:0 0 28px 28px;padding:14px 14px 18px;text-align:center;color:#4B2E83}
+header h1{margin:0;font-size:30px;text-shadow:0 2px 0 #fff,0 0 8px #fff}
+#pot{display:inline-block;margin-top:6px;background:#FFA630;border:3px solid #4B2E83;border-radius:20px;padding:2px 16px;font-weight:700;color:#fff;text-shadow:0 1px 0 #4B2E83}
+main{max-width:600px;margin:0 auto;padding:10px 12px 30px}
+.tabs{display:flex;gap:6px;margin:6px 0}
+.tab{flex:1;font:inherit;font-weight:700;color:var(--ink);background:var(--pn);border:3px solid #4B2E83;border-radius:16px;padding:8px 4px;cursor:pointer}
+.tab.on{background:#FFA630;color:#4B2E83;box-shadow:0 4px 0 #4B2E83}
+.pn{background:var(--pn);border:4px solid #4B2E83;border-radius:24px;padding:14px;margin:12px 0;text-align:center}
+.pn h2{margin:0 0 8px;font-size:20px}.hint{font-size:13px;margin:4px 0 10px}
+.warn{background:#FFD43B;color:#4B2E83}
+.ros{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;margin-bottom:10px}
+@media (min-width:520px){.ros{grid-template-columns:repeat(4,1fr)}}
+.rc{font:inherit;color:#4B2E83;border:3px solid #4B2E83;border-radius:16px;padding:6px 2px 5px;position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;box-shadow:inset 0 5px 0 rgba(255,255,255,.5),0 4px 0 #4B2E83}
+.rc svg{width:70%;display:block}.rc b{font-size:13px}.rc small{font-size:10px;line-height:1.25;font-weight:700}
+.rc.on{outline:4px solid #FF7BB5;outline-offset:1px}.rc.sold{opacity:.45;pointer-events:none}
+.rc u{text-decoration:none;position:absolute;top:-9px;left:-6px;width:22px;height:22px;border-radius:50%;background:#FF7BB5;border:3px solid #4B2E83;color:#fff;font-size:12px;line-height:16px;font-weight:700}
+.pips{display:flex;gap:3px;justify-content:center;margin-top:2px}.pips i{width:10px;height:10px;border-radius:50%;border:2px solid #4B2E83}
+.btn{font:inherit;font-weight:700;color:#4B2E83;background:#FFA630;border:4px solid #4B2E83;border-radius:22px;padding:10px 20px;font-size:18px;cursor:pointer;box-shadow:inset 0 6px 0 rgba(255,255,255,.55),0 5px 0 #4B2E83;display:inline-block;text-decoration:none;text-align:center}
+.btn.alt{background:#fff}.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.rc:focus-visible{outline:4px solid #FF7BB5;outline-offset:2px}
+.sellrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
+.sellb{font:inherit;font-size:12px;font-weight:700;color:#4B2E83;background:#fff;border:3px solid #4B2E83;border-radius:12px;padding:4px 8px;cursor:pointer}
+.sellb:disabled{opacity:.4}
+textarea{width:100%;height:84px;font:11px monospace;border:3px solid #4B2E83;border-radius:12px;padding:6px;resize:none;color:#4B2E83;background:#fff;margin-bottom:8px}
+.row2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#ov{position:fixed;inset:0;background:rgba(75,46,131,.85);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+#ov[hidden]{display:none}
+.box{background:var(--pn);border:5px solid #4B2E83;border-radius:30px;padding:18px;max-width:320px;width:100%;text-align:center}
+.box .rc{margin:8px auto;width:60%}
+.egg{display:inline-block;font-size:90px;animation:eggs .5s ease-in-out 3}
+@keyframes eggs{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+.eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.sn{font-size:10px;opacity:.7;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>🛒 Bibo Market</h1><span id="pot"></span></header>
+<main id="main"></main>
+<div id="ov" hidden><div class="box" id="box"></div></div>
+<script>
+var $=function(i){return document.getElementById(i)};
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[rnd(0,a.length-1)]}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function cv(v){var r={};PARTS.forEach(function(k){r[k]=Math.max(0,Math.min(11,(v&&v[k])|0))});return r}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var GAME='https://claude.ai/artifact/JJkNL9w5NbRSMQTn1XGSoa';
+var CLS={
+ plant:{n:'Plant',i:'🌿',c:'#7BE0A4',s:[420,29,30,36]},
+ reptile:{n:'Reptile',i:'🦎',c:'#B58CF0',s:[390,34,33,34]},
+ aquatic:{n:'Aquatic',i:'💧',c:'#3EC9E8',s:[330,52,32,30]},
+ bird:{n:'Bird',i:'🐦',c:'#FF9EC8',s:[300,56,31,38]},
+ bug:{n:'Bug',i:'🐞',c:'#FF7A7A',s:[360,31,28,50]},
+ beast:{n:'Beast',i:'🐾',c:'#FFA630',s:[340,39,33,52]}};
+var KEYS=Object.keys(CLS),PARTS=['horn','mouth','back','tail','eyes','ears'],MAXB=7;
+var PB={plant:[20,0,0,2],reptile:[15,2,0,0],aquatic:[10,5,0,0],bird:[0,5,0,2],bug:[10,0,0,5],beast:[0,2,0,5]};
+var PN={horn:'Horn',mouth:'Mouth',back:'Back',tail:'Tail',eyes:'Eyes',ears:'Ears'};
+var NAMES=['Pip','Bubbles','Ember','Sprout','Mochi','Zippy','Nibbles','Fluff','Splash','Blaze','Twig','Pebble','Waddle','Sparky','Clover','Dusty','Pixel','Noodle'];
+function stats(o){var s=CLS[o.cl].s.slice();PARTS.forEach(function(k){var b=PB[o.p[k]||o.cl];for(var i=0;i<4;i++)s[i]+=b[i]});return s}
+function mkAxie(cl,nm,mix){var p={};PARTS.forEach(function(k){p[k]=Math.random()<mix?pick(KEYS):cl});var v={};PARTS.forEach(function(k){v[k]=rnd(0,11)});return {cl:cl,p:p,nm:nm,br:0,v:v}}
+function price(o){var s=stats(o);return Math.round((s[0]/10+s[1]+s[3]/2)/2)}
+/* ----- Bibo art (detailed, parts visible) ----- */
+var DK={plant:'#3FA66A',reptile:'#7b4fd1',aquatic:'#2aa7c8',bird:'#ff5fa2',bug:'#e84d4d',beast:'#E8731A'};
+var ST='stroke="#4B2E83" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+var ED={
+ plant:function(e){return '<path d="M'+(e-10)+' 60 Q'+(e-17)+' 51 '+(e-8)+' 54Z" fill="#4BB878" stroke="#4B2E83" stroke-width="2"/>'},
+ reptile:function(e){return '<circle cx="'+e+'" cy="68" r="10" fill="none" stroke="#f2c230" stroke-width="3"/>'},
+ aquatic:function(e){return '<circle cx="'+e+'" cy="68" r="12" fill="none" stroke="#bfefff" stroke-width="2.5"/>'},
+ bird:function(e){return '<path d="M'+(e-9)+' 60 L'+(e-13)+' 56 M'+(e+9)+' 60 L'+(e+13)+' 56" stroke="#4B2E83" stroke-width="2.5" stroke-linecap="round"/>'},
+ bug:function(e){return '<g fill="#fff" opacity=".6"><circle cx="'+(e-4)+'" cy="68" r="1.6"/><circle cx="'+(e+4)+'" cy="68" r="1.6"/><circle cx="'+e+'" cy="73" r="1.6"/></g>'},
+ beast:function(e){return '<path d="M'+(e-10)+' 58 L'+(e+8)+' 60" stroke="#4B2E83" stroke-width="3" stroke-linecap="round"/>'}};
+var ER={
+ plant:'<g '+ST+'><path d="M24 66 Q10 58 16 48 Q28 52 30 62Z" fill="@K"/><path d="M96 66 Q110 58 104 48 Q92 52 90 62Z" fill="@K"/></g>',
+ reptile:'<g '+ST+'><path d="M24 62 L12 56 L18 66 L8 68 L22 74Z" fill="@K"/><path d="M96 62 L108 56 L102 66 L112 68 L98 74Z" fill="@K"/></g>',
+ aquatic:'<g '+ST+'><path d="M24 64 Q8 56 10 72 Q18 76 26 72Z" fill="@K"/><path d="M96 64 Q112 56 110 72 Q102 76 94 72Z" fill="@K"/></g>',
+ bird:'<g '+ST+'><path d="M24 60 Q10 54 12 66 Q18 66 26 66Z" fill="@K"/><path d="M96 60 Q110 54 108 66 Q102 66 94 66Z" fill="@K"/></g>',
+ bug:'<g '+ST+'><circle cx="20" cy="62" r="7" fill="@K"/><circle cx="100" cy="62" r="7" fill="@K"/></g>',
+ beast:'<g '+ST+'><circle cx="22" cy="56" r="9" fill="@K"/><circle cx="98" cy="56" r="9" fill="@K"/></g><circle cx="22" cy="56" r="4" fill="#FF9EC8"/><circle cx="98" cy="56" r="4" fill="#FF9EC8"/>'};
+function pt(s,k){return s.split('@K').join(DK[k]).split('@L').join(CLS[k].c)}
+var HD={
+ plant:'<g '+ST+'><path d="M46 40 Q28 8 56 10 Q64 28 46 40Z" fill="@K"/><path d="M74 40 Q92 8 64 10 Q56 28 74 40Z" fill="@K"/></g><path d="M48 34 Q48 22 54 14 M72 34 Q72 22 66 14" fill="none" stroke="@L" stroke-width="2.5" stroke-linecap="round"/><circle cx="60" cy="30" r="5" fill="#FF9EC8" stroke="#4B2E83" stroke-width="3"/>',
+ reptile:'<g '+ST+'><path d="M40 46 L36 16 L54 38Z" fill="@K"/><path d="M80 46 L84 16 L66 38Z" fill="@K"/><path d="M52 38 L60 10 L68 38Z" fill="@K"/></g><path d="M36 16 L38 26 M84 16 L82 26 M60 10 L60 22" stroke="@L" stroke-width="3" stroke-linecap="round"/>',
+ aquatic:'<g '+ST+'><path d="M42 42 Q36 10 60 8 Q84 10 78 42Z" fill="@K"/></g><path d="M50 38 Q48 22 54 14 M60 38 L60 12 M70 38 Q72 22 66 14" fill="none" stroke="@L" stroke-width="3" stroke-linecap="round"/>',
+ bird:'<g '+ST+'><path d="M48 42 Q36 14 50 8 Q56 24 56 40Z" fill="@K"/><path d="M58 40 Q54 6 62 4 Q68 22 64 40Z" fill="@K"/><path d="M68 42 Q84 16 72 8 Q66 24 64 40Z" fill="@K"/></g>',
+ bug:'<g '+ST+' fill="none"><path d="M46 42 Q38 20 26 14"/><path d="M74 42 Q82 20 94 14"/></g><circle cx="26" cy="14" r="6" fill="@K" stroke="#4B2E83" stroke-width="3"/><circle cx="94" cy="14" r="6" fill="@K" stroke="#4B2E83" stroke-width="3"/>',
+ beast:'<g '+ST+'><path d="M26 54 L22 16 L54 36Z" fill="@K"/><path d="M94 54 L98 16 L66 36Z" fill="@K"/></g><path d="M30 44 L28 26 L44 36Z M90 44 L92 26 L76 36Z" fill="#FF9EC8"/>'};
+var BK={
+ plant:'<g '+ST+'><path d="M22 76 Q-2 62 6 46 Q24 50 30 68Z" fill="@K"/><path d="M98 76 Q122 62 114 46 Q96 50 90 68Z" fill="@K"/></g><path d="M8 50 Q16 60 24 68 M112 50 Q104 60 96 68" stroke="@L" stroke-width="2.5" fill="none"/>',
+ reptile:'<g '+ST+'><path d="M24 62 L6 54 L18 72 L2 74 L22 86Z" fill="@K"/><path d="M96 62 L114 54 L102 72 L118 74 L98 86Z" fill="@K"/></g>',
+ aquatic:'<g '+ST+'><path d="M22 58 Q-4 46 4 80 Q20 82 28 70Z" fill="@K"/><path d="M98 58 Q124 46 116 80 Q100 82 92 70Z" fill="@K"/></g><path d="M6 60 L20 68 M8 72 L22 74 M114 60 L100 68 M112 72 L98 74" stroke="@L" stroke-width="2.5" stroke-linecap="round"/>',
+ bird:'<g '+ST+'><path d="M24 62 Q-2 56 2 88 Q14 92 26 80Z" fill="@K"/><path d="M96 62 Q122 56 118 88 Q106 92 94 80Z" fill="@K"/></g><path d="M6 72 Q12 80 20 82 M114 72 Q108 80 100 82" stroke="@L" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ bug:'<g '+ST+' opacity=".85"><ellipse cx="20" cy="56" rx="16" ry="22" fill="@L" transform="rotate(-25 20 56)"/><ellipse cx="100" cy="56" rx="16" ry="22" fill="@L" transform="rotate(25 100 56)"/></g>',
+ beast:'<g '+ST+'><path d="M24 62 L8 60 L18 70 L4 76 L20 82 L8 92 L26 90Z" fill="@K"/><path d="M96 62 L112 60 L102 70 L116 76 L100 82 L112 92 L94 90Z" fill="@K"/></g>'};
+var TL={
+ plant:'<g '+ST+'><path d="M26 96 Q0 104 4 76 Q22 78 26 96Z" fill="@K"/></g><path d="M24 94 Q12 90 6 80" stroke="@L" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ reptile:'<g '+ST+'><path d="M26 92 Q-2 100 6 70 Q14 86 28 82Z" fill="@K"/></g><path d="M10 78 L16 82 M6 86 L14 88" stroke="@L" stroke-width="3" stroke-linecap="round"/>',
+ aquatic:'<g '+ST+'><path d="M28 94 Q8 104 2 84 Q12 80 4 70 Q22 70 30 84Z" fill="@K"/></g>',
+ bird:'<g '+ST+'><path d="M28 92 Q6 96 2 78Z" fill="@K"/><path d="M28 94 Q10 108 0 94Z" fill="@K"/><path d="M28 90 Q14 80 8 66Z" fill="@K"/></g>',
+ bug:'<g '+ST+'><circle cx="14" cy="92" r="9" fill="@K"/><path d="M8 86 L-2 80 L6 94Z" fill="@K"/></g>',
+ beast:'<g '+ST+'><path d="M28 98 Q0 108 4 76 Q22 84 28 98Z" fill="@K"/></g><path d="M12 96 L6 90 M8 88 L16 90" stroke="#4B2E83" stroke-width="3" stroke-linecap="round"/>'};
+var MT={
+ plant:'<path d="M54 83 Q60 91 66 83" fill="#e8365d" stroke="#4B2E83" stroke-width="3" stroke-linejoin="round"/>',
+ reptile:'<path d="M53 83 Q60 90 67 83" fill="none" stroke="#4B2E83" stroke-width="3.5" stroke-linecap="round"/><path d="M55 85 L57 90 L59 86 M65 85 L63 90 L61 86" fill="#fff" stroke="#4B2E83" stroke-width="2" stroke-linejoin="round"/>',
+ aquatic:'<ellipse cx="60" cy="86" rx="5" ry="4.5" fill="#e8365d" stroke="#4B2E83" stroke-width="3"/><ellipse cx="60" cy="88" rx="2.5" ry="1.8" fill="#FF9EC8"/>',
+ bird:'<path d="M52 80 Q60 76 68 80 Q60 92 52 80Z" fill="#FFB347" stroke="#4B2E83" stroke-width="3" stroke-linejoin="round"/>',
+ bug:'<path d="M54 82 Q60 90 66 82" fill="none" stroke="#4B2E83" stroke-width="3.5" stroke-linecap="round"/><path d="M52 80 L48 88 M68 80 L72 88" stroke="#4B2E83" stroke-width="3" stroke-linecap="round"/>',
+ beast:'<path d="M57 78 L63 78 L60 82Z" fill="#FF7BB5" stroke="#4B2E83" stroke-width="2" stroke-linejoin="round"/><path d="M60 82 Q56 88 52 84 M60 82 Q64 88 68 84" fill="none" stroke="#4B2E83" stroke-width="3" stroke-linecap="round"/><path d="M36 80 L24 78 M36 85 L24 88 M84 80 L96 78 M84 85 L96 88" stroke="#4B2E83" stroke-width="2" stroke-linecap="round"/>'};
+var MK={
+ plant:'<g fill="#fff" opacity=".45"><circle cx="40" cy="50" r="4"/><circle cx="82" cy="52" r="3"/><circle cx="74" cy="42" r="2.5"/></g>',
+ reptile:'<path d="M38 52 Q42 48 46 52 M74 50 Q78 46 82 50 M56 44 Q60 40 64 44" fill="none" stroke="#fff" stroke-width="2.5" opacity=".45" stroke-linecap="round"/>',
+ aquatic:'<path d="M46 98 Q50 94 54 98 T62 98 T70 98 T78 98" fill="none" stroke="#fff" stroke-width="2.5" opacity=".5" stroke-linecap="round"/>',
+ bird:'<path d="M48 96 Q52 100 56 96 M58 100 Q62 104 66 100 M64 96 Q68 100 72 96" fill="none" stroke="#fff" stroke-width="2.5" opacity=".5" stroke-linecap="round"/>',
+ bug:'<g fill="#2d1b55" opacity=".4"><circle cx="36" cy="56" r="4"/><circle cx="84" cy="56" r="4"/><circle cx="60" cy="46" r="3"/></g>',
+ beast:'<path d="M52 44 L54 52 M60 42 L60 52 M68 44 L66 52" stroke="#2d1b55" stroke-width="3" opacity=".35" stroke-linecap="round"/>'};
+function art(x,foe){
+  var o=typeof x==='string'?{cl:x,p:{horn:x,mouth:x,back:x,tail:x}}:x,c=CLS[o.cl].c,P=o.p;
+  var eye=function(e){return '<circle cx="'+e+'" cy="68" r="10" fill="#2d1b55"/><path d="M'+(e-9)+' 70 Q'+e+' 80 '+(e+9)+' 70Z" fill="'+DK[P.eyes||o.cl]+'" opacity=".75"/><circle cx="'+(e-3)+'" cy="64" r="4" fill="#fff"/><circle cx="'+(e+3.5)+'" cy="72" r="2" fill="#fff"/>'+ED[P.eyes||o.cl](e)};
+  return '<svg viewBox="0 0 120 120"><defs><radialGradient id="sh" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2d1b55" stop-opacity=".4"/></radialGradient></defs>'
+  +pt(TL[P.tail],P.tail)+pt(BK[P.back],P.back)+pt(ER[P.ears||o.cl],P.ears||o.cl)
+  +'<g '+ST+'><ellipse cx="42" cy="106" rx="12" ry="8" fill="'+c+'"/><ellipse cx="78" cy="106" rx="12" ry="8" fill="'+c+'"/><ellipse cx="60" cy="72" rx="42" ry="36" fill="'+c+'"/></g>'
+  +'<ellipse cx="60" cy="72" rx="40" ry="34" fill="url(#sh)"/><ellipse cx="60" cy="92" rx="22" ry="12" fill="#fff" opacity=".35"/>'+MK[o.cl]
+  +'<ellipse cx="38" cy="50" rx="9" ry="5" fill="#fff" opacity=".5" transform="rotate(-30 38 50)"/>'
+  +pt(HD[P.horn],P.horn)+'<g class="eye">'+eye(44)+eye(76)+'</g>'
+  +(foe?'<path d="M34 53 L53 58 M86 53 L67 58" stroke="#4B2E83" stroke-width="5" stroke-linecap="round"/>':'')
+  +'<ellipse cx="30" cy="84" rx="8" ry="5" fill="#FF7BB5" opacity=".85"/><ellipse cx="90" cy="84" rx="8" ry="5" fill="#FF7BB5" opacity=".85"/>'
+  +pt(MT[P.mouth],P.mouth)+'<path d="M104 22 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#fff" opacity=".9"/></svg>';
+}
+function pips(o){return '<div class="pips">'+PARTS.map(function(k){return '<i style="background:'+CLS[o.p[k]].c+'" title="'+PN[k]+'"></i>'}).join('')+'</div>'}
+function card(o,att,cl,badge){var s=stats(o);return '<button class="rc'+(cl||'')+'" '+att+' style="background:'+CLS[o.cl].c+'">'+(badge||'')+art(o)+'<b>'+esc(o.nm)+(o.id?' <span class="sn">#'+o.id+'</span>':'')+'</b><small>'+CLS[o.cl].i+' '+CLS[o.cl].n+'</small>'+pips(o)+'<small>Purity '+PARTS.filter(function(k){return o.p[k]===o.cl}).length+'/'+PARTS.length+'</small><small>HP '+s[0]+' · SPD '+s[1]+'</small><small>SKL '+s[2]+' · MRL '+s[3]+'</small>'}
+/* ----- Save + sync code ----- */
+var S={u:'player',t:0,pot:200,tro:0,best:0,own:[],f:0,n:1},LIST=[],BP=[],tab='market',note='';
+function save(){S.t=Date.now();try{localStorage.setItem('bibo-market',JSON.stringify(S))}catch(e){}}
+function clean(o){
+  if(!o||!CLS[o.cl]||!o.p)throw 0;
+  var p={};PARTS.forEach(function(k){p[k]=CLS[o.p[k]]?o.p[k]:o.cl});
+  return {id:o.id|0,cl:o.cl,p:p,v:cv(o.v),nm:String(o.nm||'Bibo').slice(0,12),br:Math.max(0,Math.min(MAXB,o.br|0))};
+}
+function enc(){return 'BIBO1:'+btoa(unescape(encodeURIComponent(JSON.stringify({u:S.u,f:S.f,pot:S.pot,tro:S.tro,best:S.best,own:S.own,t:S.t}))))}
+function dec(t){
+  t=t.trim();if(t.indexOf('BIBO1:')!==0)throw 0;
+  var d=JSON.parse(decodeURIComponent(escape(atob(t.slice(6)))));
+  if(!Array.isArray(d.own)||d.own.length>60)throw 0;
+  var u=String(d.u||'').replace(/\W/g,'').slice(0,12);if(!u)throw 0;
+  return {u:u,f:1,t:d.t|0,pot:d.pot|0,tro:d.tro|0,best:d.best|0,own:d.own.map(clean)};
+}
+function load(){
+  try{var s=JSON.parse(localStorage.getItem('bibo-market'));if(s&&s.u){S={u:String(s.u),t:s.t|0,pot:s.pot|0,tro:s.tro|0,best:s.best|0,f:s.f===undefined?1:(s.f?1:0),n:s.n|0||1,own:(s.own||[]).map(clean)};return}}catch(e){}
+  S.own=[];
+}
+function newList(){LIST=KEYS.slice().sort(function(){return Math.random()-0.5}).map(function(cl){var o=mkAxie(cl,pick(NAMES),0);o.id=S.n++;o.sold=0;return o})}
+/* ----- Views ----- */
+function view(){
+  $('pot').textContent='🧪 '+S.pot;
+  var h='<div class="tabs">'+[['market','🛒 Market'],['breed','🥚 Breeding'],['sync','🔗 Sync']].map(function(t){return '<button class="tab'+(tab===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>';
+  if(!S.f)h+='<div class="pn warn">⚠ Not synced with your game yet. If you already have Bibos or 🧪 in the game, open the <b>Sync</b> tab and import your game code first. Otherwise buying here would replace your game save.</div>';
+  if(tab==='market'){
+    if(!LIST.length)newList();
+    h+='<div class="pn"><h2>For sale</h2><p class="hint">All pure breeds, one of each class. Hybrids only come from breeding!</p><div class="ros">'+LIST.map(function(o,i){return card(o,'data-b="'+i+'"',o.sold?' sold':'')+'<small>✅ Pure breed</small><small>'+(o.sold?'Sold':'🧪 '+price(o))+'</small></button>'}).join('')+'</div><button class="btn" data-a="rf">Refresh 🧪10</button></div>';
+    h+='<div class="pn"><h2>Sell your Bibos</h2><p class="hint">You keep at least 3. Sells for half the price.</p><div class="sellrow">'+S.own.map(function(o,i){return '<button class="sellb" data-s="'+i+'"'+(S.own.length<=3?' disabled':'')+'>'+esc(o.nm)+' · 🧪'+Math.floor(price(o)/2)+'</button>'}).join('')+'</div></div>';
+  }else if(tab==='breed'){
+    var ok=BP.length===2&&S.pot>=bcost();
+    h+='<div class="pn"><h2>Breeding Lab</h2><p class="hint">Pick 2 parents. Each body part comes from either parent, with a 12% chance to mutate. Each Bibo can breed up to '+MAXB+' times, and the cost rises each time.</p><div class="ros">'+S.own.map(function(o,i){var q=BP.indexOf(i);return card(o,'data-p="'+i+'"',(q>=0?' on':'')+(o.br>=MAXB?' sold':''),q>=0?'<u>'+(q+1)+'</u>':'')+'<small>Breeds: '+o.br+'/'+MAXB+'</small></button>'}).join('')+'</div><button class="btn" data-a="ht"'+(ok?'':' disabled')+'>Breed'+(BP.length===2?' 🧪'+bcost():'')+'</button></div>';
+  }else{
+    h+='<div class="pn"><h2>How syncing works</h2><p class="hint" style="text-align:left">No account needed. The game and this Market are two separate sites, so they swap your save with a <b>code</b>.<br><br><b>New here?</b> Just shop in the 🛒 Market tab (you start with 🧪200). When you are done, copy the code in box 2 and paste it into the game: <i>Lobby › 🛒 Market & Breeding › Import</i>.<br><br><b>Already playing the game?</b> First copy the code from the game (<i>Lobby › 🛒 Market & Breeding › Copy code</i>), paste it in box 1 and press Import. Then shop, and send the new code back with box 2.<br><br>Always carry the <b>newest</b> code to the other site. An older code is refused so you never lose progress.</p></div><div class="pn"><h2>1 · Load your game save (only if you already play)</h2><p class="hint">Paste the code you copied from the game, then press Import.</p><textarea id="inp" placeholder="Paste your game code here"></textarea><button class="btn" data-a="im">Import</button></div>';
+    h+='<div class="pn"><h2>2 · Send your save to the game</h2><p class="hint">After shopping or breeding, press Copy code (or long-press the box), open the game, and import it there.</p><textarea id="out" readonly>'+enc()+'</textarea><div class="row2"><button class="btn" data-a="cp">Copy code</button><a class="btn alt" href="'+GAME+'" target="_blank" rel="noopener">Open Game ↗</a></div></div>';
+  }
+  if(note)h+='<div class="pn">'+esc(note)+'</div>';
+  $('main').innerHTML=h;
+}
+function bcost(){return 30+10*(S.own[BP[0]].br+S.own[BP[1]].br)}
+function hatch(){
+  var a=S.own[BP[0]],b=S.own[BP[1]],cost=bcost(),p={};
+  var cl=Math.random()<0.1?pick(KEYS):pick([a.cl,b.cl]);
+  var v={};PARTS.forEach(function(k){var m=Math.random()<0.12,src=pick([a,b]);p[k]=m?pick(KEYS):src.p[k];v[k]=m?rnd(0,11):((src.v&&src.v[k])|0)});
+  var kid={id:S.n++,cl:cl,p:p,v:v,br:0,nm:cap(a.nm.slice(0,Math.ceil(a.nm.length/2))+b.nm.slice(Math.floor(b.nm.length/2)).toLowerCase())};
+  a.br++;b.br++;S.pot-=cost;S.own.push(kid);BP=[];save();
+  $('box').innerHTML='<h2>Hatching...</h2><div class="egg">🥚</div>';$('ov').hidden=false;
+  setTimeout(function(){
+    $('box').innerHTML='<h2>A new Bibo!</h2>'+card(kid,'tabindex="-1"','')+'</button><button class="btn" id="cl">Awesome!</button>';
+    $('cl').onclick=function(){$('ov').hidden=true;view()};
+  },1600);
+}
+$('main').addEventListener('click',function(e){
+  var b=e.target.closest('button,a');if(!b)return;var d=b.dataset;note='';
+  if(d.t){tab=d.t;view()}
+  else if(d.b!==undefined){var o=LIST[+d.b];if(!o.sold&&S.pot>=price(o)){S.pot-=price(o);o.sold=1;S.own.push({id:o.id,cl:o.cl,p:o.p,v:o.v,nm:o.nm,br:0});save()}view()}
+  else if(d.s!==undefined){var i=+d.s;S.pot+=Math.floor(price(S.own[i])/2);S.own.splice(i,1);BP=[];save();view()}
+  else if(d.p!==undefined){var i2=+d.p,q=BP.indexOf(i2);if(q>=0)BP.splice(q,1);else if(BP.length<2&&S.own[i2].br<MAXB)BP.push(i2);view()}
+  else if(d.a==='rf'){if(S.pot>=10){S.pot-=10;newList();save()}view()}
+  else if(d.a==='ht'){hatch()}
+  else if(d.a==='cp'){var t=$('out');t.select();try{navigator.clipboard.writeText(t.value)}catch(x){}try{document.execCommand('copy')}catch(x){}note='Code copied (or selected: long-press to copy).';view()}
+  else if(d.a==='im'){try{var n=dec($('inp').value);if(n.u===S.u&&n.t<=S.t)note='❌ That code is older than what you already have here.';else{var on=S.n;S=n;S.n=Math.max(on||1,1+Math.max.apply(null,[0].concat(S.own.map(function(x){return x.id|0}))));BP=[];save();note='✅ Save loaded. Your collection is ready.'}}catch(x){note='❌ That code did not work. Copy it again from the game.'}view()}
+});
+load();view();
+</script>
+</body>
+</html>

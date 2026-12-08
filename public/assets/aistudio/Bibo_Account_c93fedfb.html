@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3EC9E8">
+<title>Bibo Account</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap">
+<style>
+:root{--s1:#3EC9E8;--s2:#9be6f2;--s3:#fff1c9;--pn:rgba(255,246,229,.95);--ink:#4B2E83;--field:#fff;--star:0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--s1:#160b3a;--s2:#3b2468;--s3:#8d5aa8;--pn:rgba(42,26,94,.93);--ink:#FFF6E5;--field:#3a2570;--star:1}}
+:root[data-theme="dark"]{--s1:#160b3a;--s2:#3b2468;--s3:#8d5aa8;--pn:rgba(42,26,94,.93);--ink:#FFF6E5;--field:#3a2570;--star:1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px 14px;font-family:'Fredoka','Trebuchet MS',system-ui,sans-serif;font-weight:500;color:var(--ink);background:var(--s1)}
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(var(--s1),var(--s2) 55%,var(--s3))}
+#bg>*{position:absolute}
+.sun{right:12%;top:9%;width:130px;height:130px;border-radius:50%;background:radial-gradient(#fff9d6 25%,#ffd45a 55%,rgba(255,212,90,0) 72%);opacity:calc(1 - var(--star));animation:glow 5s ease-in-out infinite}
+.moon{right:12%;top:9%;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#e8dcb8);box-shadow:0 0 40px #fff6c0;opacity:var(--star)}
+.stars{inset:0}
+.stars i{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;opacity:calc(.25 + var(--star)*.6);animation:tw 3s ease-in-out infinite}
+.stars i:nth-child(odd){width:4px;height:4px;animation-duration:4.2s}
+.cloud{height:44px;width:130px;border-radius:44px;background:#fff;opacity:calc(.92 - var(--star)*.65);animation:drift 70s linear infinite}
+.cloud::before,.cloud::after{content:'';position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:56px;height:56px;left:18px;top:-26px}.cloud::after{width:44px;height:44px;left:66px;top:-18px}
+.c1{top:14%;left:-160px}.c2{top:30%;left:-160px;animation-duration:95s;animation-delay:-40s;transform:scale(.7)}.c3{top:6%;left:-160px;animation-duration:120s;animation-delay:-80s;transform:scale(.9)}
+.arch{border:14px solid #b9aa90;border-bottom:0;border-radius:90px 90px 0 0;opacity:.8;bottom:26%}
+.a1{left:3%;width:110px;height:26%}.a2{right:4%;width:140px;height:32%}
+.isle{width:150px;height:96px;animation:float 7s ease-in-out infinite}
+.isle::before{content:'';position:absolute;left:0;right:0;top:0;height:34px;border-radius:50%;background:#7BE0A4;border:4px solid #4B2E83;z-index:1}
+.isle::after{content:'';position:absolute;left:14%;right:14%;top:24px;height:64px;border-radius:0 0 50% 50%/0 0 100% 100%;background:#a8683a;border:4px solid #4B2E83;border-top:0}
+.isle b{position:absolute;top:-34px;left:50%;transform:translateX(-50%);font-size:46px;z-index:2}
+.i1{left:6%;top:42%}.i2{right:7%;top:56%;animation-delay:-3s;width:120px}.i3{left:58%;top:18%;animation-delay:-5s;width:96px;transform:scale(.8)}
+.hills{left:0;bottom:0;width:100%;height:30%}
+@keyframes drift{to{transform:translateX(calc(100vw + 340px))}}
+@keyframes float{50%{margin-top:-14px}}
+@keyframes tw{50%{opacity:.1;transform:scale(.6)}}
+@keyframes glow{50%{transform:scale(1.07)}}
+#card{width:100%;max-width:400px;text-align:center;background:var(--pn);border:5px solid #4B2E83;border-radius:30px;padding:22px 20px 20px;box-shadow:0 10px 0 #2d1b55,0 24px 44px rgba(20,10,60,.35);backdrop-filter:blur(6px)}
+.logo,.av{width:74px;height:74px;margin:-52px auto 6px;border-radius:50%;background:linear-gradient(#ffd0e6,#FF7BB5);border:5px solid #4B2E83;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;color:#4B2E83;box-shadow:0 5px 0 #2d1b55}
+h1{margin:4px 0 2px;font-size:28px;line-height:1.1}
+.sub{margin:0 0 12px;font-size:14px;opacity:.85}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tab{flex:1;font:inherit;font-weight:700;font-size:15px;color:var(--ink);background:transparent;border:3px solid #4B2E83;border-radius:16px;padding:8px;cursor:pointer}
+.tab.on{background:#FFA630;color:#4B2E83;box-shadow:0 4px 0 #4B2E83}
+label{display:block;text-align:left;font-size:13px;font-weight:700;margin:8px 2px 0}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:3px solid #4B2E83;border-radius:14px;padding:10px 12px;margin-top:3px}
+textarea{height:70px;font:11px monospace;resize:none;margin:8px 0 4px}
+.pw{position:relative;display:block}.pw input{padding-right:46px}
+.eye{position:absolute;right:6px;top:7px;background:none;border:0;font-size:20px;cursor:pointer;color:var(--ink)}
+.btn{display:block;width:100%;font:inherit;font-weight:700;font-size:19px;color:#4B2E83;background:#FFA630;border:4px solid #4B2E83;border-radius:22px;padding:11px 14px;margin-top:14px;cursor:pointer;text-decoration:none;box-shadow:inset 0 6px 0 rgba(255,255,255,.55),0 5px 0 #4B2E83}
+.btn.alt{background:#fff}.btn.sm{font-size:14px;padding:7px 10px;margin-top:4px}
+.btn.out{background:#FF7BB5;margin-top:16px}
+.btn:active,.tab:active{transform:translateY(3px)}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:4px solid #FF7BB5;outline-offset:2px}
+.msg{min-height:20px;margin:10px 0 0;font-size:14px;font-weight:700}
+.hint{font-size:12px;opacity:.8;margin:6px 0 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.stats div{background:rgba(75,46,131,.1);border:3px solid #4B2E83;border-radius:16px;padding:8px 4px;font-size:12px}
+.stats b{display:block;font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:6px 0}
+.chip{background:#7BE0A4;color:#4B2E83;border:2px solid #4B2E83;border-radius:12px;padding:2px 8px;font-size:12px;font-weight:700}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+details{text-align:left;margin-top:12px;font-size:13px}summary{cursor:pointer;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true">
+  <div class="sun"></div><div class="moon"></div>
+  <div class="stars" id="stars"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div class="arch a1"></div><div class="arch a2"></div>
+  <div class="isle i1"><b>🌳</b></div><div class="isle i2"><b>🏡</b></div><div class="isle i3"><b>🌴</b></div>
+  <svg class="hills" viewBox="0 0 800 220" preserveAspectRatio="none"><path d="M0 110 Q150 30 300 100 T600 80 T800 95 V220 H0Z" fill="#8fd9a0"/><path d="M0 150 Q200 80 400 140 T800 130 V220 H0Z" fill="#6cc48a"/><path d="M0 190 Q250 140 500 185 T800 175 V220 H0Z" fill="#4fae74"/></svg>
+</div>
+<main id="card" aria-live="polite"></main>
+<script>
+var $=function(i){return document.getElementById(i)};
+var GAME='https://claude.ai/artifact/JJkNL9w5NbRSMQTn1XGSoa',MARKET='https://claude.ai/artifact/GerctB5BADaRGfqm52hCXX';
+var CL=['plant','reptile','aquatic','bird','bug','beast'],IC={plant:'🌿',reptile:'🦎',aquatic:'💧',bird:'🐦',bug:'🐞',beast:'🐾'};
+var A={users:{},cur:''};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function load(){try{var a=JSON.parse(localStorage.getItem('bibo-acct'));if(a&&a.users)A={users:a.users,cur:a.cur||''}}catch(e){}}
+function store(){try{localStorage.setItem('bibo-acct',JSON.stringify(A))}catch(e){}}
+function hsh(pw,salt){
+  var d=salt+':'+pw;
+  if(window.crypto&&crypto.subtle)return crypto.subtle.digest('SHA-256',new TextEncoder().encode(d)).then(function(b){return [].map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')});
+  var h=5381;for(var i=0;i<d.length;i++)h=((h<<5)+h+d.charCodeAt(i))|0;return Promise.resolve('x'+h);
+}
+/* twinkling stars */
+(function(){var h='';for(var i=0;i<26;i++)h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*60).toFixed(1)+'%;animation-delay:-'+(Math.random()*4).toFixed(1)+'s"></i>';$('stars').innerHTML=h})();
+function authView(mode,msg,un){
+  var up=mode==='up';
+  $('card').innerHTML='<div class="logo">🐾</div><h1>Bibo Account</h1><p class="sub">'+(up?'Create your account to keep your Bibos safe.':'Welcome back! Sign in to continue.')+'</p><div class="tabs"><button class="tab'+(up?'':' on')+'" data-m="in">Sign in</button><button class="tab'+(up?' on':'')+'" data-m="up">Sign up</button></div><label>Username<input id="un" maxlength="12" autocomplete="username" autocapitalize="off" placeholder="3–12 letters or numbers"></label><label>Password<span class="pw"><input id="pw" type="password" autocomplete="'+(up?'new-password':'current-password')+'" placeholder="At least 4 characters"><button type="button" class="eye" id="eye" aria-label="Show or hide password">👁</button></span></label>'+(up?'<label>Confirm password<input id="pw2" type="password" autocomplete="new-password"></label>':'')+'<button class="btn" id="ok">'+(up?'Create account':'Sign in')+'</button><p class="msg" id="msg" role="alert"></p><p class="hint">'+(up?'New accounts start with 🧪200 and no Bibos.':'Accounts are saved on this device only.')+'</p>';
+  $('un').value=un||'';$('msg').textContent=msg||'';
+}
+function submit(){
+  var up=!!$('pw2'),m=up?'up':'in',n=$('un').value.trim(),k=n.toLowerCase(),pw=$('pw').value;
+  if(!/^\w{3,12}$/.test(n))return authView(m,'Username must be 3–12 letters, numbers or _.',n);
+  if(pw.length<4)return authView(m,'Password must be at least 4 characters.',n);
+  if(up){
+    if(pw!==$('pw2').value)return authView(m,'The passwords do not match.',n);
+    if(A.users[k])return authView(m,'That username is already taken.',n);
+    var salt=Math.random().toString(36).slice(2);
+    hsh(pw,salt).then(function(h){A.users[k]={name:n,salt:salt,h:h,save:{pot:200,tro:0,best:0,t:Date.now(),n:1,own:[]}};A.cur=k;store();dash('🎉 Account created! You start with 🧪200.')});
+  }else{
+    var u=A.users[k];
+    if(!u)return authView(m,'No account with that name on this device.',n);
+    hsh(pw,u.salt).then(function(h){if(h===u.h){A.cur=k;store();dash('')}else authView(m,'Wrong password.',n)});
+  }
+}
+function code(){
+  var u=A.users[A.cur],s=u.save;
+  return 'BIBO1:'+btoa(unescape(encodeURIComponent(JSON.stringify({u:A.cur,f:1,pot:s.pot,tro:s.tro,best:s.best,own:s.own,t:s.t,n:s.n}))));
+}
+function parse(t){
+  t=t.trim();if(t.indexOf('BIBO1:')!==0)throw 0;
+  var d=JSON.parse(decodeURIComponent(escape(atob(t.slice(6)))));
+  if(!Array.isArray(d.own)||d.own.length>60)throw 0;
+  return {pot:d.pot|0,tro:d.tro|0,best:d.best|0,t:d.t|0,n:d.n|0,own:d.own.map(function(o){
+    if(!o||CL.indexOf(o.cl)<0||!o.p)throw 0;
+    var p={},v={};
+    Object.keys(o.p).slice(0,8).forEach(function(k){if(/^\w{2,6}$/.test(k)&&CL.indexOf(o.p[k])>=0)p[k]=o.p[k]});
+    if(o.v)Object.keys(o.v).slice(0,8).forEach(function(k){if(/^\w{2,6}$/.test(k))v[k]=Math.max(0,Math.min(11,o.v[k]|0))});
+    return {id:o.id|0,cl:o.cl,p:p,v:v,nm:String(o.nm||'Bibo').replace(/[^\w ]/g,'').slice(0,12)||'Bibo',br:Math.max(0,Math.min(7,o.br|0))};
+  })};
+}
+function dash(msg){
+  var u=A.users[A.cur],s=u.save,own=s.own;
+  var chips=own.slice(0,12).map(function(o){return '<span class="chip">'+IC[o.cl]+' '+esc(o.nm)+(o.id?' <small>#'+o.id+'</small>':'')+'</span>'}).join('')+(own.length>12?'<span class="chip">+'+(own.length-12)+' more</span>':'');
+  $('card').innerHTML='<div class="av" id="av"></div><h1>Welcome, <span id="nm"></span>!</h1><p class="sub">You are signed in.</p><div class="stats"><div><b>'+own.length+'</b>Bibos</div><div><b>🧪 '+s.pot+'</b>Potions</div><div><b>🏆 '+s.tro+'</b>Trophies</div><div><b>'+s.best+'</b>Best stage</div></div><div class="chips">'+(chips||'<p class="hint">No Bibos yet. Visit the Market to buy your first team!</p>')+'</div><div class="row"><a class="btn" href="'+GAME+'" target="_blank" rel="noopener">▶ Play Game</a><a class="btn alt" href="'+MARKET+'" target="_blank" rel="noopener">🛒 Market</a></div><details><summary>Save code (move your Bibos between sites)</summary><textarea id="out" readonly aria-label="Your save code">'+code()+'</textarea><button class="btn sm" id="cp">Copy code</button><textarea id="inp" placeholder="Paste a code from the game or Market here" aria-label="Paste a save code"></textarea><button class="btn sm alt" id="im">Import into account</button></details><p class="msg" id="msg" role="status"></p><button class="btn out" id="lo">Log out</button>';
+  $('av').textContent=u.name.charAt(0).toUpperCase();$('nm').textContent=u.name;$('msg').textContent=msg||'';
+}
+$('card').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.m)return authView(b.dataset.m);
+  if(b.id==='eye'){var f=$('pw');f.type=f.type==='password'?'text':'password';return}
+  if(b.id==='ok')return submit();
+  if(b.id==='lo'){A.cur='';store();return authView('in','You have been logged out. See you soon! 👋')}
+  if(b.id==='cp'){var t=$('out');t.select();try{navigator.clipboard.writeText(t.value)}catch(x){}try{document.execCommand('copy')}catch(x){}$('msg').textContent='Code copied (or selected: long-press to copy).';return}
+  if(b.id==='im'){
+    try{
+      var u=A.users[A.cur],ns=parse($('inp').value);
+      if(u.save.own.length&&ns.t<=u.save.t){$('msg').textContent='❌ That code is older than the save in this account.';return}
+      ns.n=Math.max(ns.n,1+Math.max.apply(null,[0].concat(ns.own.map(function(o){return o.id|0}))));
+      u.save=ns;store();dash('✅ Imported! Your collection is saved in this account.');
+    }catch(x){$('msg').textContent='❌ That code did not work. Copy it again.'}
+  }
+});
+$('card').addEventListener('keydown',function(e){if(e.key==='Enter'&&$('ok')&&e.target.tagName==='INPUT'){e.preventDefault();submit()}});
+load();
+if(A.cur&&A.users[A.cur])dash('');else authView('in');
+</script>
+</body>
+</html>
